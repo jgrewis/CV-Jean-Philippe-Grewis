@@ -12,7 +12,7 @@ const CONTACT_LABEL = 'Contact';
 // La section traversant le milieu de l'ecran est marquee aria-current.
 const ANCHORS = [
   { href: '#parcours', label: 'Parcours' },
-  { href: '#realisations', label: 'Réalisations' },
+  { href: '#preuves', label: 'Preuves' },
   { href: '#competences', label: 'Compétences' },
 ];
 

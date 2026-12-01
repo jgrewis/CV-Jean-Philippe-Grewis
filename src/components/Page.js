@@ -11,7 +11,7 @@ import { observeReveal, disconnectReveal } from '../utils/reveal.js';
 import { watchTones } from '../utils/tone.js';
 import { createTopoSvg } from '../utils/topo.js';
 import { mountHero } from './Hero.js';
-import { mountRealisations } from './Realisations.js';
+import { mountPreuves } from './Preuves.js';
 import { mountBar } from './sections/Bar.js';
 import { mountParcours } from './sections/Parcours.js';
 import { mountEtudeDeCas } from './sections/EtudeDeCas.js';
@@ -26,13 +26,13 @@ const MAIN_ID = 'contenu'; // cible du lien d'evitement (index.html)
 // fois). tone : teinte du fond quand la section traverse le milieu de l'ecran ;
 // l'alternance donne le rythme "fond qui change".
 // Le recit m2A est groupe en tete : experience m2A, etude de cas Challenge
-// Velo, puis les visuels m2A (Realisations). Les autres experiences ne
+// Velo, puis les preuves par competence (lot 2). Les autres experiences ne
 // viennent qu'apres, en seconde section Parcours.
 const SECTIONS = [
   { id: 'hero', tone: 'base', mount: mountHero },
   { id: 'parcours', tone: 'alt', mount: (element) => mountParcours(element, { ids: ['m2a'] }) },
   { id: 'etude-de-cas', tone: 'base', mount: mountEtudeDeCas },
-  { id: 'realisations', tone: 'alt', mount: mountRealisations },
+  { id: 'preuves', tone: 'alt', mount: mountPreuves },
   {
     id: 'parcours-suite',
     tone: 'base',
