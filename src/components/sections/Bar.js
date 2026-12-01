@@ -13,17 +13,17 @@ import { toTelHref } from '../../utils/tel.js';
 const HOME_TARGET = '#hero';
 const ANCHORS = [
   { href: '#parcours', label: 'Parcours' },
-  { href: '#preuves', label: 'Preuves' },
+  { href: '#realisations', label: 'Réalisations' },
   { href: '#competences', label: 'Compétences' },
   { href: '#contact', label: 'Contact', desktopOnly: true },
 ];
 // Section (id) -> ancre allumee quand elle traverse le milieu de l'ecran.
-// L'etude de cas fait partie des preuves ; le hero n'allume rien.
+// L'etude de cas fait partie des realisations ; le hero n'allume rien.
 const SPY = {
   hero: null,
   parcours: '#parcours',
-  'etude-de-cas': '#preuves',
-  preuves: '#preuves',
+  'etude-de-cas': '#realisations',
+  realisations: '#realisations',
   competences: '#competences',
   contact: '#contact',
 };

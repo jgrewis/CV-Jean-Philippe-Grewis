@@ -32,7 +32,7 @@ const SECTIONS = [
   { id: 'hero', tone: 'base', mount: mountHero },
   { id: 'parcours', tone: 'alt', mount: mountParcours },
   { id: 'etude-de-cas', tone: 'base', mount: mountEtudeDeCas },
-  { id: 'preuves', tone: 'alt', mount: mountPreuves },
+  { id: 'realisations', tone: 'alt', mount: mountPreuves },
   { id: 'competences', tone: 'base', mount: mountCompetences },
 ];
 

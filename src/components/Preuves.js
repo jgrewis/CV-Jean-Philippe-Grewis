@@ -1,4 +1,4 @@
-// Section #preuves (lot 2, 01/12/2026) : les preuves de travail rangees par
+// Section #realisations (lot 2, 01/12/2026 ; « Preuves » renommee le 01/12) : les realisations rangees par
 // competence (data/preuves.js), en onglets. Remplace la galerie par support
 // (Realisations.js) et la liste d'operations du Parcours.
 //
@@ -20,9 +20,9 @@ import { evenementielGroups } from '../data/evenementiel.js';
 import { createEl, createExternalLink } from '../utils/dom.js';
 import { createSectionHead } from './sections/sectionHead.js';
 
-const TITLE = 'Preuves par compétence';
+const TITLE = 'Réalisations par compétence';
 const EYEBROW = 'Ce que je sais faire';
-const VISIBLE_ITEMS = 6; // au-dela : bouton « Voir les autres preuves »
+const VISIBLE_ITEMS = 6; // au-dela : bouton « Voir les autres réalisations »
 const ENTER_CLASS = 'is-entering';
 const META_SEPARATOR = ' · ';
 
@@ -198,7 +198,7 @@ function createItems(competence, cleanups) {
     children: rest.map(createCard),
   });
   more.hidden = true;
-  const label = `Voir les ${rest.length} autres preuves`;
+  const label = `Voir les ${rest.length} autres réalisations`;
   const button = createEl('button', {
     className: 'preuves__more-btn',
     text: label,
@@ -207,7 +207,7 @@ function createItems(competence, cleanups) {
   const onClick = () => {
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Masquer les autres preuves' : label;
+    button.textContent = open ? 'Masquer les autres réalisations' : label;
     more.hidden = !open;
   };
   button.addEventListener('click', onClick);
