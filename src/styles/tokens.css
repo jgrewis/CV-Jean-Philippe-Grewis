@@ -77,6 +77,9 @@
   --section-space: clamp(var(--space-3xl), 12vw, var(--space-4xl));
   --touch-target: 44px;
   --bar-height: var(--space-2xl);
+  --bar-blur: 12px; /* voile de la barre haute et de la barre basse mobile */
+  /* Barre basse mobile : cible tactile + 8 px de marge haut et bas. */
+  --dock-height: calc(var(--touch-target) + 2 * var(--space-2xs));
 
   --radius-sm: 0.25rem;
   --radius-pill: 999px;

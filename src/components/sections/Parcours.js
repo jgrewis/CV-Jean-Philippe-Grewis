@@ -1,6 +1,8 @@
-// Section #parcours : les experiences (branche "experiences" de cv.js) en grands
-// blocs d'une seule colonne : banniere plein ecran de l'entreprise, puis texte
-// aligne a gauche. Les operations m2A sont dans la section #preuves (lot 2).
+// Section #parcours : les experiences (branche "experiences" de cv.js) a la
+// suite, en blocs d'une seule colonne. L'entreprise est reperee par une
+// vignette recadree dans son image d'ambiance, a cote de son nom et des dates
+// (audit du 01/12 : les bannieres de 624 px n'apportaient aucune information).
+// Les operations m2A sont dans la section #preuves (lot 2).
 import { getBranch } from '../../data/selectors.js';
 import { createEl, createExternalLink } from '../../utils/dom.js';
 import { createSectionHead } from './sectionHead.js';
@@ -11,21 +13,36 @@ const MEDIA_LABEL = 'Supports réalisés';
 const LINKS_LABEL = 'Preuves · communiqués de presse officiels';
 const CREDIT_MARK = '© m2A';
 
-function createFigure(leaf) {
+// Vignette decorative (alt vide) : le nom de l'entreprise est ecrit juste a
+// cote. Cadre carre en CSS : la place est reservee avant le chargement.
+function createThumb(leaf) {
   const background = leaf.theme?.background;
   if (!background) return null;
-  // Image d'ambiance de l'entreprise : decorative (alt vide), la legende nomme
-  // l'entreprise. Recadree en CSS (aspect-ratio + object-fit) : la place est
-  // reservee avant le chargement, aucun saut de mise en page.
-  const img = createEl('img', {
-    className: 'xp__img',
-    attrs: { src: background, alt: '', loading: 'lazy', decoding: 'async' },
+  return createEl('span', {
+    className: 'xp__thumb',
+    attrs: { 'aria-hidden': 'true' },
+    children: [
+      createEl('img', {
+        className: 'xp__thumb-img',
+        attrs: { src: background, alt: '', loading: 'lazy', decoding: 'async' },
+      }),
+    ],
   });
-  const caption = leaf.org ? createEl('figcaption', { className: 'caption xp__caption', text: leaf.org }) : null;
-  return createEl('figure', {
-    className: 'xp__figure',
-    attrs: { 'data-reveal': '' },
-    children: [createEl('div', { className: 'xp__frame', children: [img] }), caption],
+}
+
+function createIdentity(leaf) {
+  return createEl('div', {
+    className: 'xp__identity',
+    children: [
+      createThumb(leaf),
+      createEl('div', {
+        className: 'xp__identity-text',
+        children: [
+          leaf.org ? createEl('p', { className: 'xp__org', text: leaf.org }) : null,
+          leaf.period ? createEl('p', { className: 'caption xp__period', text: leaf.period, attrs: { 'data-wipe': '' } }) : null,
+        ],
+      }),
+    ],
   });
 }
 
@@ -103,9 +120,9 @@ function createLinks(links, label = LINKS_LABEL) {
 function createExperience(leaf) {
   const body = createEl('div', {
     className: 'xp__body',
-    attrs: { 'data-reveal': '', 'data-reveal-delay': 1 },
+    attrs: { 'data-reveal': '' },
     children: [
-      leaf.period ? createEl('p', { className: 'caption xp__period', text: leaf.period, attrs: { 'data-wipe': '' } }) : null,
+      createIdentity(leaf),
       createEl('h3', { className: 'xp__title', text: leaf.title }),
       leaf.summary ? createEl('p', { className: 'xp__summary', text: leaf.summary }) : null,
       createKpis(leaf.kpis),
@@ -116,27 +133,20 @@ function createExperience(leaf) {
     ],
   });
 
-  const article = createEl('article', {
-    className: 'xp',
-    children: [createFigure(leaf), body],
-  });
+  const article = createEl('article', { className: 'xp', children: [body] });
   if (leaf.theme?.accentColor) article.style.setProperty('--xp-accent', leaf.theme.accentColor);
   return createEl('li', { className: 'parcours__item', children: [article] });
 }
 
-export function mountParcours(section, { ids, except, eyebrow = EYEBROW, title } = {}) {
+export function mountParcours(section) {
   section.classList.add('section', 'parcours');
   const branch = getBranch(BRANCH_ID);
-  let leaves = branch?.leaves ?? [];
-  // Decoupage (15/11) : m2A se monte seul en tete de page, les autres
-  // experiences forment une seconde section apres les visuels m2A.
-  if (ids) leaves = leaves.filter((leaf) => ids.includes(leaf.id));
-  if (except) leaves = leaves.filter((leaf) => !except.includes(leaf.id));
+  const leaves = branch?.leaves ?? [];
 
   const list = createEl('ol', { className: 'parcours__list' });
   leaves.forEach((leaf) => list.append(createExperience(leaf)));
 
   const wrap = createEl('div', { className: 'wrap parcours__wrap' });
-  wrap.append(createSectionHead(section, { eyebrow, title: title ?? branch?.label ?? EYEBROW }), list);
+  wrap.append(createSectionHead(section, { eyebrow: EYEBROW, title: branch?.label ?? EYEBROW }), list);
   section.replaceChildren(wrap);
 }

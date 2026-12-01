@@ -3,19 +3,11 @@
 // aplat sombre, comme un dos de couverture.
 import { profile, contact } from '../../data/cv.js';
 import { createEl, createExternalLink } from '../../utils/dom.js';
+import { toTelHref } from '../../utils/tel.js';
 
 const TITLE = 'Contact';
 const TOP_TARGET = '#hero';
 const TOP_LABEL = 'Haut de page';
-// Numero francais a 10 chiffres -> format international pour le lien tel:.
-const NATIONAL_LENGTH = 10;
-const COUNTRY_CODE = '+33';
-
-function toTelHref(phone) {
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length === NATIONAL_LENGTH && digits.startsWith('0')) return `tel:${COUNTRY_CODE}${digits.slice(1)}`;
-  return `tel:${digits}`;
-}
 
 function createEntry(term, ...details) {
   return createEl('div', {

@@ -49,20 +49,9 @@ export const operationsShownAsCapture = [
   'Passerelle André Erbland, Brunstatt-Didenheim',
 ];
 
+// La competence « Campagnes 360° » n'a plus d'onglet (01/12) : ses quatre
+// pieces sont celles de l'etude de cas Challenge Velo, juste au-dessus.
 export const competences = [
-  {
-    id: 'campagnes',
-    label: 'Campagnes 360°',
-    intro:
-      'De la stratégie au terrain : plan de communication, briefs et direction des graphistes, suivi d’impression et de pose, jusqu’aux résultats.',
-    caseLink: { href: '#etude-de-cas', label: 'Voir l’étude de cas Challenge Vélo et ses résultats' },
-    items: [
-      { piece: 'mockup-4x3-challenge-velo' },
-      { piece: 'mockup-mupi-challenge-velo' },
-      { piece: 'signaletique-stickage-velocite-challenge-velo' },
-      { piece: 'print-trophee-challenge-velo' },
-    ],
-  },
   {
     id: 'evenementiel',
     label: 'Événementiel et inaugurations',

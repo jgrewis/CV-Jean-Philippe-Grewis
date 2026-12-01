@@ -341,14 +341,6 @@
   line-height: var(--leading-body);
 }
 
-.preuves__case-link {
-  justify-self: start;
-  font-weight: var(--weight-medium);
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 /* ---------- Mise en page (tablette et plus) ---------- */
 
 @media (min-width: 48em) {
