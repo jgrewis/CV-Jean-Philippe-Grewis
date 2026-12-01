@@ -1,4 +1,4 @@
-// Preuves par competence (lot 2, 01/12/2026) : la section #preuves remplace la
+// Preuves par competence (lot 2, 01/12/2026) : la section #realisations remplace la
 // galerie par support et la liste d'operations du Parcours (arbitrages de JP
 // du 01/12). Source unique de l'ordre et du classement des preuves.
 //

@@ -100,7 +100,7 @@ export const branches = [
         // Preuves des resultats : communiques de presse officiels de m2A (contenus (c) m2A).
         // Les communiques du Challenge Vélo ne sont pas ici : ils sont dits une
         // seule fois, dans l'étude de cas (reconstruction du 15/11).
-        linksLabel: 'Preuves des résultats · communiqués officiels de m2A',
+        linksLabel: 'Sources des résultats · communiqués officiels de m2A',
         links: [
           { label: 'CP Covoiturage, rentrée 2025 (bilan de mars) · © m2A', url: 'https://www.m2a.fr/wp-content/uploads/2025/08/CP-m2A-Le-covoiturage-fait-sa-rentree-dans-lAgglo.pdf', icon: 'external' },
           { label: 'CP Bilan estival piscines 2026 · © m2A', url: 'https://www.m2a.fr/wp-content/uploads/2026/09/CP-m2A-Bilan-estival-Nouveau-record-daffluence-pour-les-piscines-et-le-Plan-deau-de-m2A.pdf', icon: 'external' },

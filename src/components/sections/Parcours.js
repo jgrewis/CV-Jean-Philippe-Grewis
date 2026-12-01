@@ -2,7 +2,7 @@
 // suite, en blocs d'une seule colonne. L'entreprise est reperee par une
 // vignette recadree dans son image d'ambiance, a cote de son nom et des dates
 // (audit du 01/12 : les bannieres de 624 px n'apportaient aucune information).
-// Les operations m2A sont dans la section #preuves (lot 2).
+// Les operations m2A sont dans la section #realisations (lot 2).
 import { getBranch } from '../../data/selectors.js';
 import { createEl, createExternalLink } from '../../utils/dom.js';
 import { createSectionHead } from './sectionHead.js';
@@ -10,7 +10,7 @@ import { createSectionHead } from './sectionHead.js';
 const BRANCH_ID = 'experiences';
 const EYEBROW = 'Parcours';
 const MEDIA_LABEL = 'Supports réalisés';
-const LINKS_LABEL = 'Preuves · communiqués de presse officiels';
+const LINKS_LABEL = 'Sources · communiqués de presse officiels';
 const CREDIT_MARK = '© m2A';
 
 // Vignette decorative (alt vide) : le nom de l'entreprise est ecrit juste a

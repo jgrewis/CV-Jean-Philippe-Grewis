@@ -327,6 +327,13 @@
     padding-inline: var(--space-xs);
   }
 }
+/* Petits telephones (375 px) : « Realisations » est long, les pastilles se
+   resserrent encore pour que les trois ancres tiennent sans defiler. */
+@media (max-width: 24em) {
+  .bar__chip {
+    padding-inline: var(--space-2xs);
+  }
+}
 
 /* ---------- Barre basse mobile : Appeler, E-mail, CV ---------- */
 
