@@ -104,6 +104,21 @@
   pointer-events: none;
 }
 
+/* Voile flou sous les pastilles (audit du 01/12) : le texte qui passe dessous
+   se brouille au lieu de se lire a travers. Flou seul, sans teinte : il marche
+   sur le fond clair comme sur le pied de page sombre. Fondu vers le bas pour ne
+   pas tracer de bord net sur les photos. */
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--space-sm));
+  z-index: -1;
+  -webkit-backdrop-filter: blur(var(--bar-blur));
+  backdrop-filter: blur(var(--bar-blur));
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
 .bar__chip {
   display: inline-flex;
   align-items: center;
@@ -284,17 +299,75 @@
   }
 }
 
-/* ---------- Ancres de navigation (lot 1) ---------- */
+/* ---------- Ancres de navigation (lot 1, mobile depuis le 01/12) ---------- */
 
-.bar__anchor {
-  display: none;
-}
 .bar__anchor[aria-current='true'] {
   border-color: var(--color-ink);
   background-color: var(--color-bg);
 }
+
+/* Sous 64em : trois ancres compactes en haut ; CV et Contact passent dans la
+   barre basse. Si la largeur manque malgre tout, la rangee defile au doigt
+   plutot que de deborder de l'ecran. */
+@media (max-width: 63.99em) {
+  .bar {
+    gap: var(--space-2xs);
+  }
+  .bar__desktop {
+    display: none;
+  }
+  .bar__nav {
+    min-inline-size: 0;
+    gap: var(--space-3xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bar__chip {
+    flex: none;
+    padding-inline: var(--space-xs);
+  }
+}
+
+/* ---------- Barre basse mobile : Appeler, E-mail, CV ---------- */
+
+.dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-bar);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--gutter) calc(var(--space-2xs) + env(safe-area-inset-bottom));
+  background-color: var(--color-bg-veil);
+  border-block-start: var(--border-thin) solid var(--color-line);
+  -webkit-backdrop-filter: blur(var(--bar-blur));
+  backdrop-filter: blur(var(--bar-blur));
+}
+
+.dock__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border: var(--border-thin) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+.dock__link--pdf {
+  color: var(--color-bg);
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
 @media (min-width: 64em) {
-  .bar__anchor {
-    display: inline-flex;
+  .dock {
+    display: none;
   }
 }

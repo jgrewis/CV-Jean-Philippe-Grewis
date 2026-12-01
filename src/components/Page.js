@@ -12,7 +12,7 @@ import { watchTones } from '../utils/tone.js';
 import { createTopoSvg } from '../utils/topo.js';
 import { mountHero } from './Hero.js';
 import { mountPreuves } from './Preuves.js';
-import { mountBar } from './sections/Bar.js';
+import { mountBar, mountDock } from './sections/Bar.js';
 import { mountParcours } from './sections/Parcours.js';
 import { mountEtudeDeCas } from './sections/EtudeDeCas.js';
 import { mountCompetences } from './sections/Competences.js';
@@ -25,21 +25,15 @@ const MAIN_ID = 'contenu'; // cible du lien d'evitement (index.html)
 // Ordre de la page (reconstruction du 15/11 : chaque chose dite une seule
 // fois). tone : teinte du fond quand la section traverse le milieu de l'ecran ;
 // l'alternance donne le rythme "fond qui change".
-// Le recit m2A est groupe en tete : experience m2A, etude de cas Challenge
-// Velo, puis les preuves par competence (lot 2). Les autres experiences ne
-// viennent qu'apres, en seconde section Parcours.
+// Parcours d'un seul tenant (audit du 01/12) : m2A puis Hyper U, GR Strategie
+// et U Centrale Est a la suite, avant l'etude de cas et les preuves. Coupe en
+// deux, il cachait Hyper U (8 ans de prive) a l'ecran 11.
 const SECTIONS = [
   { id: 'hero', tone: 'base', mount: mountHero },
-  { id: 'parcours', tone: 'alt', mount: (element) => mountParcours(element, { ids: ['m2a'] }) },
+  { id: 'parcours', tone: 'alt', mount: mountParcours },
   { id: 'etude-de-cas', tone: 'base', mount: mountEtudeDeCas },
   { id: 'preuves', tone: 'alt', mount: mountPreuves },
-  {
-    id: 'parcours-suite',
-    tone: 'base',
-    mount: (element) =>
-      mountParcours(element, { except: ['m2a'], eyebrow: 'Parcours · suite', title: 'Autres expériences' }),
-  },
-  { id: 'competences', tone: 'alt', mount: mountCompetences },
+  { id: 'competences', tone: 'base', mount: mountCompetences },
 ];
 
 function createBackdrop() {
@@ -66,15 +60,17 @@ export function mountPage(root) {
   const main = createEl('main', { className: 'page__main', attrs: { id: MAIN_ID, tabindex: '-1' } });
   const sections = SECTIONS.map(({ id, tone }) => createEl('section', { attrs: { id, 'data-tone': tone } }));
   main.append(...sections);
-  // Bandeau defilant (lot 3) entre les visuels m2A et les autres experiences.
+  // Bandeau defilant (lot 3) : respiration entre les preuves et les competences.
   const marquee = createMarquee();
-  main.insertBefore(marquee.element, main.querySelector('#parcours-suite'));
+  main.insertBefore(marquee.element, main.querySelector('#competences'));
   cleanups.push(marquee.cleanup);
   const footer = createEl('footer', { attrs: { id: 'contact' } });
+  const dock = createEl('nav');
 
-  root.replaceChildren(createBackdrop(), bar, main, footer);
+  root.replaceChildren(createBackdrop(), bar, main, footer, dock);
 
   run(mountBar, bar, cleanups);
+  run(mountDock, dock, cleanups);
   SECTIONS.forEach(({ mount }, index) => run(mount, sections[index], cleanups));
   run(mountContact, footer, cleanups);
 

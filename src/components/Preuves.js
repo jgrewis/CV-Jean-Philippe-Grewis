@@ -230,9 +230,6 @@ function createPanel(competence, cleanups) {
       createFacts(competence),
       ...createItems(competence, cleanups),
       competence.operations ? createOperations() : null,
-      competence.caseLink
-        ? createEl('a', { className: 'preuves__case-link', text: competence.caseLink.label, attrs: { href: competence.caseLink.href } })
-        : null,
     ],
   });
   return panel;

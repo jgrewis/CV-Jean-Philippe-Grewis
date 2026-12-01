@@ -28,7 +28,14 @@ export const etudeDeCas = {
   ],
   // Chiffre mis en avant au-dessus des trois temps (lot 1, 25/11/2026).
   highlight: { value: '1 125', label: 'participants en 2026, +26 % par rapport à 2024' },
-  visuals: ['mockup-4x3-challenge-velo', 'mockup-mupi-challenge-velo', 'print-trophee-challenge-velo'],
+  // Seul endroit de la page ou ces visuels apparaissent (l'onglet « Campagnes
+  // 360° » des preuves, qui les repetait, a ete retire le 01/12).
+  visuals: [
+    'mockup-4x3-challenge-velo',
+    'mockup-mupi-challenge-velo',
+    'signaletique-stickage-velocite-challenge-velo',
+    'print-trophee-challenge-velo',
+  ],
   links: [
     { label: 'Communiqué : résultats du Challenge Vélo 2026 · © m2A', url: CP_CHALLENGE_2026 },
     { label: 'Communiqué : résultats du Challenge Vélo 2024, référence avant mon arrivée · © m2A', url: CP_CHALLENGE_2024 },
