@@ -180,6 +180,9 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: zoom-in;
 }
 .preuve__zoom:focus-visible,

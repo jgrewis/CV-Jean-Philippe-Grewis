@@ -19,7 +19,10 @@
 
 const TABLE_QUERY = '(min-width: 48em) and (hover: hover) and (pointer: fine)';
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
-const DRAG_THRESHOLD = 6; // px : en dessous, c'est un clic
+// En dessous de ce deplacement, c'est un clic. Plus large au doigt : un tap
+// tremble de quelques pixels et ne doit pas devenir un glisse.
+const DRAG_THRESHOLD = { mouse: 6, touch: 12, pen: 12 };
+const CLICK_GUARD_MS = 400; // apres un glisse, le clic qui suit est ignore
 const FRICTION = 0.994; // par milliseconde
 const BOUNCE = 0.5; // vitesse gardee apres un rebond
 const MAX_SPEED = 3; // px/ms
@@ -56,6 +59,7 @@ export function createPile(zone, cards, { onOpen }) {
   let frame = 0;
   let lastTick = 0;
   let settleTimer = 0;
+  let lastDrag = { card: null, time: 0 };
   const moving = new Set();
 
   const reduced = () => reducedMedia.matches;
@@ -280,7 +284,7 @@ export function createPile(zone, cards, { onOpen }) {
     const dx = event.clientX - drag.startX;
     const dy = event.clientY - drag.startY;
     if (!drag.active) {
-      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      if (Math.hypot(dx, dy) < (DRAG_THRESHOLD[event.pointerType] ?? DRAG_THRESHOLD.touch)) return;
       drag.active = true;
       drag.card.classList.add('is-dragging');
       zone.classList.remove('is-settling');
@@ -349,7 +353,9 @@ export function createPile(zone, cards, { onOpen }) {
     if (card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
     if (active) {
       card.classList.remove('is-dragging');
-      card.dataset.dragged = 'true'; // annule le clic qui suit
+      // Annule le clic que le navigateur envoie juste apres (souris). Au doigt,
+      // il n'en envoie pas : une marque permanente bloquerait le tap suivant.
+      lastDrag = { card, time: performance.now() };
       const s = state.get(card);
       const stale = event.type === 'pointercancel' || event.timeStamp - drag.lastT > STALE_MOVE_MS;
       release(card, s, stale);
@@ -360,8 +366,8 @@ export function createPile(zone, cards, { onOpen }) {
   function onClick(event) {
     const card = event.target.closest('.tas__card');
     if (!card || !state.has(card)) return;
-    if (card.dataset.dragged) {
-      delete card.dataset.dragged;
+    if (lastDrag.card === card && performance.now() - lastDrag.time < CLICK_GUARD_MS) {
+      lastDrag = { card: null, time: 0 };
       event.preventDefault();
       return;
     }

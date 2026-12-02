@@ -20,6 +20,7 @@ import { evenementielGroups } from '../data/evenementiel.js';
 import { createEl, createExternalLink } from '../utils/dom.js';
 import { createSectionHead } from './sections/sectionHead.js';
 import { createFolderBadge } from './FolderBadge.js';
+import { openViewer } from './Viewer.js';
 
 const TITLE = 'Réalisations par compétence';
 const EYEBROW = 'Ce que je sais faire';
@@ -92,19 +93,22 @@ function createVideoFacade(proof) {
   return button;
 }
 
-// Capture d'ecran : cliquable pour la lire en grand (meme onglet, image seule).
-function createCaptureLink(proof) {
-  return createEl('a', {
+// Image ou capture : un clic l'ouvre dans la visionneuse du site (on ne quitte
+// plus la page pour le fichier image seul, retour de JP du 02/12/2026).
+function createZoom(proof) {
+  const label = proof.kind === 'capture' ? 'Agrandir la capture' : 'Agrandir';
+  const button = createEl('button', {
     className: 'preuve__zoom',
-    attrs: { href: proof.src, 'aria-label': `Agrandir la capture : ${proof.title}` },
+    attrs: { type: 'button', 'aria-label': `${label} : ${proof.title}` },
     children: [createImage(proof)],
   });
+  button.addEventListener('click', () => openViewer(proof, button));
+  return button;
 }
 
 function createMedia(proof) {
   if (proof.videoId) return createVideoFacade(proof);
-  if (proof.kind === 'capture') return createCaptureLink(proof);
-  return createImage(proof);
+  return createZoom(proof);
 }
 
 function createCard(proof) {
