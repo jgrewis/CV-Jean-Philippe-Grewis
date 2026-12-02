@@ -16,6 +16,7 @@ import { mountBar, mountDock } from './sections/Bar.js';
 import { mountParcours } from './sections/Parcours.js';
 import { mountEtudeDeCas } from './sections/EtudeDeCas.js';
 import { mountCompetences } from './sections/Competences.js';
+import { mountTas } from './sections/Tas.js';
 import { mountContact } from './sections/Contact.js';
 import { createMarquee } from './Marquee.js';
 import { observeMotion } from '../utils/motion.js';
@@ -34,6 +35,8 @@ const SECTIONS = [
   { id: 'etude-de-cas', tone: 'base', mount: mountEtudeDeCas },
   { id: 'realisations', tone: 'alt', mount: mountPreuves },
   { id: 'competences', tone: 'base', mount: mountCompetences },
+  // Tas « En vrac » (02/12/2026) : les memes realisations, a fouiller, avant le contact.
+  { id: 'vrac', tone: 'alt', mount: mountTas },
 ];
 
 function createBackdrop() {

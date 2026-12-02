@@ -1,0 +1,360 @@
+/* Section #vrac « En vrac » (components/sections/Tas.js) : un tas de cartes
+   facon Polaroid, et la visionneuse (components/Viewer.js). Tokens de
+   tokens.css uniquement, espacements sur la grille 8 pt.
+   Position de chaque carte : variables posees par utils/fling.js. */
+
+.tas {
+  --tas-card-w: 13rem; /* 208 px */
+  --tas-zone-h: clamp(28rem, 70svh, 46rem);
+}
+
+.tas__wrap {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.tas__head {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.tas__lead {
+  max-inline-size: var(--measure-narrow);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-lead);
+}
+
+/* Une seule consigne visible selon le mode (souris ou doigt). */
+.tas__lead--touch {
+  display: none;
+}
+
+/* ---------- Zone et cartes ---------- */
+
+.tas__zone {
+  position: relative;
+  block-size: var(--tas-zone-h);
+  perspective: 3000px;
+  /* Sans souris, le doigt qui monte ou descend fait defiler la page. */
+  touch-action: pan-y;
+}
+
+.tas__card {
+  --x: 0px;
+  --y: 0px;
+  --r: 0deg;
+  --tx: 0deg;
+  --ty: 0deg;
+  --glare: 0;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  gap: var(--space-xs);
+  inline-size: var(--tas-card-w);
+  padding: var(--space-xs) var(--space-xs) var(--space-sm);
+  font: inherit;
+  color: var(--color-ink);
+  text-align: start;
+  background-color: var(--color-paper);
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 var(--space-3xs) var(--space-2xs) rgb(20 20 20 / 0.08),
+    0 var(--space-sm) var(--space-xl) rgb(20 20 20 / 0.14);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) rotateX(var(--tx)) rotateY(var(--ty));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tas__card.is-dragging {
+  cursor: grabbing;
+  box-shadow:
+    0 var(--space-2xs) var(--space-sm) rgb(20 20 20 / 0.12),
+    0 var(--space-lg) var(--space-3xl) rgb(20 20 20 / 0.22);
+}
+.tas__card:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Reflet : un voile blanc qui suit l'inclinaison. */
+.tas__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-paper);
+  opacity: var(--glare);
+  pointer-events: none;
+}
+
+/* Rangement (Remettre en tas, carte balayee) : glissement doux. */
+.tas__zone.is-settling .tas__card {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Photo : cadre carre fixe, la taille de la carte est connue avant chargement. */
+.tas__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+.tas__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+/* Video : pastille de lecture. */
+.tas__card--video .tas__photo::after {
+  content: '▶';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding-inline-start: 0.2rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Legende manuscrite facon Polaroid : deux lignes au plus, hauteur fixe. */
+.tas__label {
+  display: -webkit-box;
+  min-block-size: calc(2 * 1.35em);
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ---------- Bouton ---------- */
+
+.tas__actions {
+  display: flex;
+  justify-content: center;
+}
+
+.tas__shuffle {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-md);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  background: transparent;
+  border: var(--border-thin) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.tas__shuffle:hover {
+  color: var(--color-bg);
+  background-color: var(--color-ink);
+}
+.tas__shuffle:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Pile (tactile ou ecran etroit) ---------- */
+
+.tas__zone[data-mode='pile'] {
+  --tas-zone-h: 26rem;
+}
+.tas__zone[data-mode='pile'] .tas__card {
+  --tas-card-w: min(16rem, 80vw);
+  cursor: default;
+  /* Ombre legere sous la pile : 29 ombres pleines s'additionneraient en halo. */
+  box-shadow: 0 0 0 var(--border-thin) var(--color-line);
+}
+.tas__zone[data-mode='pile'] .tas__card.is-top {
+  box-shadow:
+    0 0 0 var(--border-thin) var(--color-line),
+    0 var(--space-sm) var(--space-xl) rgb(20 20 20 / 0.18);
+}
+
+@media not ((min-width: 48em) and (hover: hover) and (pointer: fine)) {
+  .tas__lead--pointer {
+    display: none;
+  }
+  .tas__lead--touch {
+    display: inline;
+  }
+}
+
+@media (min-width: 56em) {
+  .tas__head {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* ---------- Visionneuse ---------- */
+
+.viewer {
+  inline-size: min(100% - 2 * var(--gutter), 72rem);
+  max-inline-size: none;
+  max-block-size: calc(100svh - 2 * var(--space-md));
+  margin: auto;
+  padding: 0;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+.viewer::backdrop {
+  background-color: rgb(20 20 20 / 0.72);
+}
+
+.viewer__inner {
+  position: relative;
+  padding: var(--space-md);
+}
+
+.viewer__close {
+  position: absolute;
+  inset-block-start: var(--space-2xs);
+  inset-inline-end: var(--space-2xs);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border: var(--border-thin) solid var(--color-line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.viewer__close:hover {
+  border-color: var(--color-ink);
+}
+.viewer__close:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.viewer__figure {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.viewer__img,
+.viewer__player {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 70svh;
+  object-fit: contain;
+}
+
+.viewer__player {
+  aspect-ratio: 16 / 9;
+  block-size: auto;
+  border: 0;
+}
+
+.viewer__video {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.viewer__video:focus-visible {
+  outline: var(--focus-ring) solid var(--color-accent);
+  outline-offset: 2px;
+}
+.viewer__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.viewer__play::before {
+  content: '▶';
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  padding-inline-start: 0.3rem;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  border-radius: 50%;
+}
+
+.viewer__caption {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3xs);
+  max-inline-size: var(--measure);
+}
+
+.viewer__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.viewer__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+.viewer__text strong {
+  color: var(--color-ink);
+}
+
+@media (min-width: 64em) {
+  .viewer__figure {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .viewer__inner {
+    padding: var(--space-lg);
+  }
+}
+
+/* ---------- Mouvement reduit et impression ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tas__zone.is-settling .tas__card,
+  .tas__shuffle {
+    transition: none;
+  }
+}
+
+@media print {
+  .tas,
+  .viewer {
+    display: none;
+  }
+}

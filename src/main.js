@@ -8,6 +8,8 @@ import './styles/page.css';
 import './styles/hero.css';
 import './styles/sections.css';
 import './styles/preuves.css';
+import './styles/folder.css';
+import './styles/tas.css';
 import './styles/motion.css';
 import './styles/intro.css';
 import './styles/intro-logo.css';

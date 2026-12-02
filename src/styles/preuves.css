@@ -34,7 +34,10 @@
 .preuves__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs);
+  /* Rangees espacees : l'eventail du dossier (folder.css) sort d'environ
+     28 px au-dessus de l'onglet sans toucher la rangee precedente. */
+  gap: var(--space-lg) var(--space-2xs);
+  padding-block-start: var(--space-md);
 }
 
 .preuves__tab {
