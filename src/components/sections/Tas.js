@@ -14,7 +14,7 @@ import { tasPieces, tasEyebrow, tasTitle, tasLeadPointer, tasLeadTouch } from '.
 import { createEl } from '../../utils/dom.js';
 import { miniSrc } from '../../utils/mini.js';
 import { createPile } from '../../utils/fling.js';
-import { createViewer } from '../Viewer.js';
+import { openViewer } from '../Viewer.js';
 import { createSectionHead } from './sectionHead.js';
 
 function shuffled(list) {
@@ -55,7 +55,6 @@ export function mountTas(section) {
   const pieces = new Map(tasPieces.map((piece) => [piece.id, piece]));
   const cards = shuffled(tasPieces).map(createCard);
   const zone = createEl('div', { className: 'tas__zone', children: cards });
-  const viewer = createViewer();
 
   const shuffleButton = createEl('button', {
     className: 'tas__shuffle',
@@ -85,11 +84,10 @@ export function mountTas(section) {
         createEl('div', { className: 'tas__actions', children: [shuffleButton] }),
       ],
     }),
-    viewer.element,
   );
 
   const pile = createPile(zone, cards, {
-    onOpen: (card) => viewer.open(pieces.get(card.dataset.piece), card),
+    onOpen: (card) => openViewer(pieces.get(card.dataset.piece), card),
   });
   const onShuffle = () => pile.shuffle();
   shuffleButton.addEventListener('click', onShuffle);
@@ -97,6 +95,5 @@ export function mountTas(section) {
   return () => {
     shuffleButton.removeEventListener('click', onShuffle);
     pile.destroy();
-    viewer.cleanup();
   };
 }

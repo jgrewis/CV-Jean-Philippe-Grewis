@@ -4,7 +4,9 @@
 // croix, le clic a cote, et le retour du focus sur la carte d'origine.
 // Video : facade (affiche), le lecteur YouTube ne se charge qu'au clic, et il
 // est retire a la fermeture (la lecture s'arrete).
-import { createEl } from '../utils/dom.js';
+// Une seule visionneuse pour tout le site (openViewer) : Realisations et le tas
+// « En vrac » la partagent, ce qui garde l'id du titre unique.
+import { createEl, createExternalLink } from '../utils/dom.js';
 
 function createMedia(piece) {
   const image = createEl('img', {
@@ -52,6 +54,7 @@ function createCaption(piece) {
             children: [createEl('strong', { text: 'Mon rôle : ' }), document.createTextNode(piece.role)],
           })
         : null,
+      piece.href ? createExternalLink(piece.href, piece.hrefLabel ?? 'Source', 'xp__link') : null,
       piece.copyright ? createEl('p', { className: 'caption', text: piece.copyright }) : null,
     ],
   });
@@ -103,4 +106,15 @@ export function createViewer() {
       if (element.open) element.close();
     },
   };
+}
+
+let shared = null;
+
+/** Ouvre la visionneuse partagee (creee au premier appel, a la fin du <body>). */
+export function openViewer(piece, opener) {
+  if (!shared) {
+    shared = createViewer();
+    document.body.append(shared.element);
+  }
+  shared.open(piece, opener);
 }
