@@ -54,10 +54,13 @@ export const pitch = {
   statement:
     'Je mène une communication de A à Z : stratégie, briefs et direction des graphistes, contenus web et réseaux, événements, jusqu’aux résultats.',
   // Trois chiffres au premier ecran (choix de JP, 25/11/2026). Sources :
-  // CP resultats Challenge Velo 2026 (893 -> 1 125), data/evenementiel.js (18).
+  // CP resultats Challenge Velo 2026 (893 -> 1 125) ; Bibliotheque CV, bloc valide
+  // « Community management +30 % de ventes » (Hyper U, garder « jusqu'a »).
+  // Le « 18 operations conduites chez m2A » est retire le 02/12/2026 : il ne
+  // comptait que les operations sourcees du site, JP en a conduit bien plus.
   kpis: [
     { value: '+26 %', label: 'de participants au Challenge Vélo' },
-    { value: '18', label: 'opérations conduites chez m2A' },
+    { value: 'jusqu’à +30 %', label: 'de ventes grâce aux réseaux sociaux' },
     { value: '10 ans', label: 'en communication' },
   ],
 };
