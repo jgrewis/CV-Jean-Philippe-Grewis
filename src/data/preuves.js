@@ -53,10 +53,17 @@ export const operationsShownAsCapture = [
 // pieces sont celles de l'etude de cas Challenge Velo, juste au-dessus.
 export const competences = [
   {
+    // Fusion du 02/12/2026 (choix de JP) : l'ancien onglet « Web et reseaux »
+    // n'avait que deux visuels, alors que les posts qui racontent les
+    // operations sont les siens. Chiffres : blocs Valide JP de la Bibliotheque CV.
     id: 'evenementiel',
-    label: 'Événementiel et inaugurations',
+    label: 'Événementiel et réseaux',
     intro:
-      'Inaugurations, événements et lancements conduits chez m2A : organisation, événementiel et communication. Ci-dessous, les publications de m2A qui en rendent compte.',
+      'Inaugurations, événements et lancements conduits chez m2A, et les posts qui les ont racontés : j’écrivais les posts des réseaux sociaux et les validais avec la community manager ; je rédigeais aussi les pages web et choisissais leurs images.',
+    facts: [
+      'Production et publication de posts pour la page m2A (plus de 200 000 personnes).',
+      'Pilotage de la communication du covoiturage domicile-travail : près de 1 900 trajets sur BlaBlaCar Daily en mars 2025, un record pour le territoire, et plus de 16 000 personnes inscrites sur l’application.',
+    ],
     items: [
       capture('capture-m2a-simone-veil', 701, 881, {
         date: '22 mars 2025',
@@ -108,6 +115,8 @@ export const competences = [
         href: 'https://www.m2a.fr/wp-content/uploads/2026/02/DP-m2A-Inauguration-de-la-passerelle-Andre-Erbland-a-Brunstatt-Didenheim.pdf',
         hrefLabel: 'Dossier de presse · © m2A',
       }),
+      { piece: 'web-instagram-covoiturage' },
+      { piece: 'web-post-baigneurs-ouvrez-l-oeil' },
     ],
     // Liste courte des autres operations (data/evenementiel.js).
     operations: true,
@@ -140,13 +149,6 @@ export const competences = [
         alt: 'Image de la vidéo m2A TV : un jeune surveillant-sauveteur en débardeur rouge au bord d’une piscine.',
       }),
     ],
-  },
-  {
-    id: 'web',
-    label: 'Web et réseaux',
-    intro:
-      'J’écrivais les posts des réseaux sociaux et les validais avec la community manager ; je rédigeais aussi les pages web et choisissais leurs images.',
-    items: [{ piece: 'web-instagram-covoiturage' }, { piece: 'web-post-baigneurs-ouvrez-l-oeil' }],
   },
   {
     id: 'edition',
