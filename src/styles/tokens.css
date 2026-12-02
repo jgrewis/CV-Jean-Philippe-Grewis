@@ -20,6 +20,7 @@
   --color-accent: #5b3df5;
   --color-accent-on-ink: #9d8cff;
   --color-paper-muted: #a8a59d; /* texte attenue sur fond encre */
+  --color-paper: #ffffff; /* cartes du tas « En vrac », facon Polaroid */
 
   --color-line: rgba(20, 20, 20, 0.12); /* filets, bordures d'etiquettes */
   --color-line-strong: rgba(20, 20, 20, 0.24); /* filet d'horizon de l'intro */

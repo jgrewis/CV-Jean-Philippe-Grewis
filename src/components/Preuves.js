@@ -19,6 +19,7 @@ import { realisations } from '../data/realisations.js';
 import { evenementielGroups } from '../data/evenementiel.js';
 import { createEl, createExternalLink } from '../utils/dom.js';
 import { createSectionHead } from './sections/sectionHead.js';
+import { createFolderBadge } from './FolderBadge.js';
 
 const TITLE = 'Réalisations par compétence';
 const EYEBROW = 'Ce que je sais faire';
@@ -249,6 +250,7 @@ function createTab(competence, selected) {
       tabindex: selected ? '0' : '-1',
     },
     children: [
+      createFolderBadge(competence.items.map((item) => resolveItem(item).src)),
       createEl('span', { className: 'preuves__tab-label', text: competence.label }),
       createEl('span', { className: 'preuves__tab-count', text: String(competence.items.length) }),
     ],
